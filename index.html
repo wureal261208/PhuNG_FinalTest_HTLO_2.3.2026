@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ngô Gia Phú</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Boxicons for arrow/WASD icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-100">
+    <main class="flex items-center justify-center min-h-screen">
+        <!-- card container -->
+        <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-5xl">
+            <!-- button row -->
+            <div class="flex flex-col items-center mb-8">
+                <button id="startBtn" class="mb-4 px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">Bắt đầu</button>
+                <div id="winMessage" class="hidden text-4xl font-bold text-green-500 mb-4">YOU WIN!!!</div>
+            </div>
+            <!-- grid + sidebar -->
+            <div class="flex justify-center grid-cols-2 gap-8">
+<div class="bg-gray-200 p-4 rounded-lg grid grid-cols-4 gap-4 max-w-3xl" id="gameGrid">
+                    <!-- Row 1 -->
+                    <div class="tile w-40 h-40 bg-green-100 text-green-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="1">1</div>
+                    <div class="tile w-40 h-40 bg-red-100 text-red-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="2">2</div>
+                    <div class="tile w-40 h-40 bg-blue-100 text-blue-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="3">3</div>
+                    <div class="tile w-40 h-40 bg-purple-100 text-purple-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="4">4</div>
+                    <!-- Row 2 -->
+                    <div class="tile w-40 h-40 bg-pink-100 text-pink-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="5">5</div>
+                    <div class="tile w-40 h-40 bg-yellow-100 text-yellow-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="6">6</div>
+                    <div class="tile w-40 h-40 bg-indigo-100 text-indigo-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="7">7</div>
+                    <div class="tile w-40 h-40 bg-gray-100 text-gray-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="8">8</div>
+                    <!-- Row 3 -->
+                    <div class="tile w-40 h-40 bg-emerald-100 text-emerald-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="9">9</div>
+                    <div class="tile w-40 h-40 bg-amber-100 text-amber-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="10">10</div>
+                    <div class="tile w-40 h-40 bg-lime-100 text-lime-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="11">11</div>
+                    <div class="tile w-40 h-40 bg-black-500 text-black-500 rounded-lg flex items-center justify-center font-bold text-3xl" data-number="12">12</div>
+                </div>
+                <div class="ml-8 flex flex-col space-y-6">
+                    <div class="p-4 bg-green-100 rounded-lg shadow-md text-center w-40">
+                        <h2 class="font-bold mb-2">Đồng Hồ</h2>
+                        <span id="timer" class="text-2xl font-mono">00:00</span>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg shadow-md w-40">
+                        <h2 class="font-bold mb-2 text-center">Hướng Dẫn Di Chuyển</h2>
+                        <div class="grid grid-cols-3 gap-2 justify-items-center">
+                            <div class="w-12 h-12"></div>
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                                <i class="bx bx-up-arrow text-xl"></i>
+                            </div>
+                            <div class="w-12 h-12"></div>
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                                <i class="bx bx-left-arrow text-xl"></i>
+                            </div>
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                                <i class="bx bx-down-arrow text-xl"></i>
+                            </div>
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                                <i class="bx bx-right-arrow text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 grid grid-cols-3 gap-2 justify-items-center">
+                            <div class="w-12 h-12"></div>
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center font-bold">W</div>
+                            <div class="w-12 h-12"></div>
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center font-bold">A</div>
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center font-bold">S</div>
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center font-bold">D</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- history -->
+            <div class="mt-8">
+                <div class="p-4 bg-gray-100 rounded-lg shadow-md w-full">
+                    <h2 class="font-bold mb-2 text-center">Lịch Sử Luợt Chơi</h2>
+                    <table class="w-full text-sm text-left border border-gray-300">
+                        <thead>
+                            <tr class="border-b bg-gray-200">
+                                <th class="py-1 text-center">#</th>
+                                <th class="py-1 text-center">Bước</th>
+                                <th class="py-1 text-center">Thời Gian</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <!-- History rows will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
